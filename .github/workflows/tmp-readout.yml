@@ -1,0 +1,18 @@
+name: tmp-readout
+on: push
+permissions: contents: write
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p tmp-readout
+          split -b 690000 -d news.json tmp-readout/p
+          ls -la tmp-readout
+      - run: |
+          git config user.name "ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add tmp-readout
+          git commit -m "tmp readout parts" || echo "nothing"
+          git push
