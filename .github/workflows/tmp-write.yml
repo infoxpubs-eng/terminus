@@ -14,7 +14,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: assemble and verify
         run: |
-          cat tmp-write/p00 tmp-write/p01 tmp-write/p02 tmp-write/p03 > news.json
+          rm -f news.json
+          for f in p00 p01 p02 p03; do base64 -d tmp-write/$f >> news.json; done
           MD5=$(md5sum news.json | cut -d' ' -f1)
           echo "md5: $MD5 (expected $EXPECTED_MD5)"
           if [ "$MD5" != "$EXPECTED_MD5" ]; then echo "MD5 MISMATCH"; exit 1; fi
