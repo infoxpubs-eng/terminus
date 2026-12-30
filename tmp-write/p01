@@ -1,4 +1,3 @@
-s","Charles Michel"],"c":0},
 {"cat":"actu","q":"Selon un sondage Elabe de décembre 2026, qui domine les intentions de vote de la présidentielle française ?","a":["Jean-Luc Mélenchon","Marine Le Pen","David Lisnard","Raphaël Glucksmann"],"c":1},
 {"cat":"actu","q":"En décembre 2026, le parti des Écologistes s'est rallié à quel candidat pour la présidentielle française ?","a":["Marine Le Pen","David Lisnard","Jean-Luc Mélenchon","Raphaël Glucksmann"],"c":2},
 {"cat":"actu","q":"Le 14 décembre 2026, un séisme a fait au moins 37 morts dans quelle province chinoise ?","a":["Le Sichuan","Le Yunnan","Le Xinjiang","Le Gansu"],"c":3},
@@ -2491,4 +2490,4 @@ s","Charles Michel"],"c":0},
 {"cat":"geo","q":"In which city is the headquarters of the UN?","a":["Brussels","New York","Geneva","Paris"],"c":1},
 {"cat":"geo","q":"In which South African city is Table Mountain?","a":["Cape Town","Johannesburg","Durban","Pretoria"],"c":0},
 {"cat":"geo","q":"In which US state is Miami?","a":["California","Texas","Georgia","Florida"],"c":3},
-{"cat
+{"cat":"sci","q":"Which disease is caused by a lack of vitamin C?","a":["Anaemia","Pellagra","Scurvy","Rickets"],"c":2},
