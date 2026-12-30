@@ -1,4 +1,3 @@
-":"sci","q":"Which disease is caused by a lack of vitamin C?","a":["Anaemia","Pellagra","Scurvy","Rickets"],"c":2},
 {"cat":"sci","q":"What do you call an animal that eats meat and plants?","a":["An insectivore","An omnivore","A herbivore","A carnivore"],"c":1},
 {"cat":"sci","q":"Which bone protects the brain?","a":["The skull","The sternum","The pelvis","The kneecap"],"c":0},
 {"cat":"sci","q":"How many sides does a hexagon have?","a":["Five","Seven","Eight","Six"],"c":3},
@@ -2533,4 +2532,4 @@
 {"cat":"hist","q":"¿Qué dinastía gobernó China de 1644 a 1912?","a":["Los Ming","Los Han","Los Song","Los Qing"],"c":3},
 {"cat":"hist","q":"¿Quién se considera tradicionalmente el primer emperador de Japón?","a":["El emperador Jimmu","El emperador Meiji","El emperador Hirohito","El emperador Akihito"],"c":0},
 {"cat":"geo","q":"¿En qué país está el desierto del Kalahari?","a":["Namibia","Botsuana","Sudáfrica","Angola"],"c":1},
-{"cat":"geo","q":"¿Qué pa�
+{"cat":"geo","q":"¿Qué país sudamericano no tiene salida al mar?","a":["Perú","Ecuador","Bolivia","Colombia"],"c":2},
