@@ -1,22 +1,30 @@
 name: tmp-write
 on:
   push:
-    branches: [main]
-    paths: ['tmp-write/p03']
+    paths:
+      - 'tmp-write/p03'
 permissions:
   contents: write
 jobs:
-  assemble:
+  write:
     runs-on: ubuntu-latest
+    env:
+      EXPECTED_MD5: f63e3335e345e3986e984bf5e54fe529
     steps:
       - uses: actions/checkout@v4
-      - run: |
+      - name: assemble and verify
+        run: |
           cat tmp-write/p00 tmp-write/p01 tmp-write/p02 tmp-write/p03 > news.json
-          echo "f0400fd9d26d92d524f2e8e606994f47  news.json" | md5sum -c -
-          test $(stat -c%s news.json) -eq 1419328
+          MD5=$(md5sum news.json | cut -d' ' -f1)
+          echo "md5: $MD5 (expected $EXPECTED_MD5)"
+          if [ "$MD5" != "$EXPECTED_MD5" ]; then echo "MD5 MISMATCH"; exit 1; fi
+          wc -c news.json
+      - name: commit
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git rm -q tmp-write/p00 tmp-write/p01 tmp-write/p02 tmp-write/p03 tmp-readout/p00 tmp-readout/p01 tmp-readout/p02
+          git rm -q -r tmp-write
+          git rm -q .github/workflows/tmp-write.yml
           git add news.json
-          git commit -m "pack quotidien cumulatif 2026-12-29"
+          git commit -m "pack quotidien cumulatif 2026-12-30"
           git push
