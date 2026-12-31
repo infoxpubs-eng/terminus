@@ -1,0 +1,33 @@
+name: tmp-write
+on:
+  push:
+    paths:
+      - 'tmp-write/**'
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and verify
+        run: |
+          cat tmp-write/wpart_00 tmp-write/wpart_01 tmp-write/wpart_02 tmp-write/wpart_03 | base64 -d > news_new.json
+          MD5=$(md5sum news_new.json | cut -d' ' -f1)
+          SIZE=$(stat -c%s news_new.json)
+          echo "md5=$MD5 size=$SIZE"
+          if [ "$MD5" != "766c5abf399f3a03bf51d3fbe1bd694b" ] || [ "$SIZE" != "1462501" ]; then
+            echo "VERIFICATION FAILED - not committing"
+            exit 1
+          fi
+      - name: Commit and cleanup
+        run: |
+          cp news_new.json news.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news.json
+          git rm -r --cached tmp-write tmp-readout .github/workflows/tmp-write.yml .github/workflows/tmp-readout.yml >/dev/null 2>&1 || true
+          rm -rf tmp-write tmp-readout .github/workflows/tmp-write.yml .github/workflows/tmp-readout.yml
+          git add -A
+          git commit -m "pack quotidien cumulatif 2026-12-31"
+          git push
