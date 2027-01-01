@@ -10,8 +10,10 @@ jobs:
     permissions: { contents: write }
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
       - run: mkdir -p tmp-readout
       - run: split -n l/3 -d --additional-suffix=.txt news.json tmp-readout/part
+      - run: ls -la tmp-readout
       - run: git config user.name "actions-bot" && git config user.email "bot@users.noreply.github.com"
       - run: git add tmp-readout && git commit -m "tmp: split news.json for readout" && git push
         env:
