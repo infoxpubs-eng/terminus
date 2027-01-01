@@ -1,0 +1,26 @@
+name: tmp-write
+on:
+  push:
+    paths:
+      - 'tmp-write/**'
+      - '.github/workflows/tmp-write.yml'
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat tmp-write/p00.b64 tmp-write/p01.b64 tmp-write/p02.b64 tmp-write/p03.b64 | base64 -d > news.json
+          SIZE=$(stat -c%s news.json)
+          echo "size: $SIZE"
+          [ "$SIZE" = "1494199" ] || exit 1
+          echo "307fdafd8b4b581601a88a0579ebc13a  news.json" | md5sum -c -
+      - run: |
+          rm -rf tmp-write .github/workflows/tmp-write.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "pack quotidien cumulatif 2027-01-01"
+          git push
