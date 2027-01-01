@@ -1,23 +1,23 @@
 name: tmp-readout
 on:
   push:
-    branches: [main]
-  workflow_dispatch:
+    paths:
+      - 'tmp-readout/**'
+      - '.github/workflows/tmp-readout.yml'
+permissions:
+  contents: write
 jobs:
   split:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p tmp-readout
-      - run: split -n l/3 -d --additional-suffix=.txt news.json tmp-readout/part
-      - run: ls -la tmp-readout
-      - run: git config user.name "actions-bot"
-      - run: git config user.email "bot@users.noreply.github.com"
-      - run: git add tmp-readout
-      - run: git rm .github/workflows/tmp-readout.yml
-      - run: git commit -m "tmp: split news.json for readout"
-      - run: git push
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: |
+          mkdir -p tmp-readout
+          split -n l/3 -d news.json tmp-readout/p
+          ls -la tmp-readout
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tmp-readout
+          git commit -m "tmp readout parts" || echo "nothing"
+          git push
